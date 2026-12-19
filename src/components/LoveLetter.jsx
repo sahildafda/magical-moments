@@ -1,115 +1,59 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+import { Quote, Feather } from 'lucide-react';
 
-const LoveLetter = ({ title, message }) => {
+const LoveLetter = ({ title, message, senderName }) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const words = message.split(' ');
+  const isInView = useInView(ref, { once: true, margin: '-30px' });
 
   return (
-    <section ref={ref} className="min-h-screen flex items-center justify-center py-20 px-4 relative overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 left-10 text-9xl text-pink-500">❤</div>
-        <div className="absolute bottom-20 right-10 text-9xl text-rose-500">💕</div>
-        <div className="absolute top-1/2 left-1/4 text-7xl text-red-500">💖</div>
-      </div>
-
+    <section
+      ref={ref}
+      className="py-24 sm:py-32 px-4 relative overflow-hidden bg-gradient-to-b from-[#fbe7ed] via-[#fff6f8] to-[#fdf2f4]"
+    >
       <motion.div
-        initial={{ opacity: 0, y: 50 }}
+        initial={{ opacity: 0, y: 36 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.8 }}
-        className="max-w-4xl mx-auto relative z-10"
+        transition={{ duration: 0.7 }}
+        className="max-w-3xl mx-auto relative z-10"
       >
-        {/* Letter container */}
-        <div className="glass-effect rounded-3xl p-8 sm:p-12 lg:p-16 romantic-shadow">
-          {/* Decorative corner elements */}
-          <div className="absolute top-0 left-0 w-20 h-20 border-t-4 border-l-4 border-pink-400 rounded-tl-3xl"></div>
-          <div className="absolute top-0 right-0 w-20 h-20 border-t-4 border-r-4 border-pink-400 rounded-tr-3xl"></div>
-          <div className="absolute bottom-0 left-0 w-20 h-20 border-b-4 border-l-4 border-pink-400 rounded-bl-3xl"></div>
-          <div className="absolute bottom-0 right-0 w-20 h-20 border-b-4 border-r-4 border-pink-400 rounded-br-3xl"></div>
+        <div className="relative bg-[#fffdf9] border border-rose-200/70 rounded-[2rem] p-8 sm:p-14 lg:p-16 romantic-shadow paper-texture">
+          {/* Corner editorial accents */}
+          <div className="absolute top-5 left-5 w-10 h-10 border-t-2 border-l-2 border-rose-300/70 rounded-tl-xl pointer-events-none" />
+          <div className="absolute top-5 right-5 w-10 h-10 border-t-2 border-r-2 border-rose-300/70 rounded-tr-xl pointer-events-none" />
+          <div className="absolute bottom-5 left-5 w-10 h-10 border-b-2 border-l-2 border-rose-300/70 rounded-bl-xl pointer-events-none" />
+          <div className="absolute bottom-5 right-5 w-10 h-10 border-b-2 border-r-2 border-rose-300/70 rounded-br-xl pointer-events-none" />
 
-          {/* Title */}
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-center mb-12 gradient-text"
-          >
-            {title}
-          </motion.h2>
-
-          {/* Divider */}
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={isInView ? { scaleX: 1 } : {}}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="h-1 bg-gradient-to-r from-transparent via-pink-500 to-transparent mb-12"
-          />
-
-          {/* Message with animated words */}
-          <div className="font-body text-lg sm:text-xl lg:text-2xl text-gray-700 leading-relaxed text-center space-y-4">
-            {words.map((word, index) => (
-              <motion.span
-                key={index}
-                initial={{ opacity: 0, y: 10 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{
-                  delay: 0.7 + (index * 0.03),
-                  duration: 0.3
-                }}
-                className="inline-block mr-2"
-              >
-                {word}
-              </motion.span>
-            ))}
+          <div className="flex justify-center mb-6">
+            <div className="w-12 h-12 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-500">
+              <Feather className="w-5 h-5" />
+            </div>
           </div>
 
-          {/* Signature */}
+          <h2 className="font-display text-3xl sm:text-5xl font-bold text-center text-slate-900 mb-6 leading-tight">
+            {title}
+          </h2>
+
+          <div className="w-24 h-0.5 bg-gradient-to-r from-transparent via-rose-400 to-transparent mx-auto mb-10" />
+
+          <div className="relative">
+            <Quote className="w-8 h-8 text-rose-200 absolute -top-4 -left-2 pointer-events-none" />
+            <p className="font-editorial text-xl sm:text-2xl text-slate-700 leading-relaxed text-center whitespace-pre-line px-2 sm:px-6">
+              {message}
+            </p>
+          </div>
+
           <motion.div
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
-            transition={{ delay: 2, duration: 1 }}
-            className="mt-16 text-right"
+            transition={{ delay: 0.4, duration: 0.8 }}
+            className="mt-12 pt-8 border-t border-rose-100 text-center"
           >
-            <p className="font-script text-3xl sm:text-4xl text-rose-600">
-              With All My Love 💕
+            <p className="font-script text-4xl text-rose-600">
+              With All My Love{senderName ? `, ${senderName}` : ''}
             </p>
           </motion.div>
         </div>
-
-        {/* Floating hearts around the letter */}
-        <motion.div
-          animate={{
-            y: [0, -20, 0],
-            rotate: [0, 10, 0]
-          }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-          className="absolute -top-10 -left-10 text-6xl opacity-60"
-        >
-          💌
-        </motion.div>
-        <motion.div
-          animate={{
-            y: [0, -15, 0],
-            rotate: [0, -10, 0]
-          }}
-          transition={{
-            duration: 2.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 0.5
-          }}
-          className="absolute -bottom-10 -right-10 text-6xl opacity-60"
-        >
-          💝
-        </motion.div>
       </motion.div>
     </section>
   );

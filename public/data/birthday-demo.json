@@ -1,0 +1,54 @@
+{
+  "type": "birthday",
+  "honoreeName": "Ananya",
+  "milestone": "Turning 25 ✨",
+  "title": "A Quarter Century of Sparkle, Laughter & Late-Night Stories",
+  "eventDate": "2027-03-15T20:00:00",
+  "time": "8:00 PM Onwards",
+  "venue": "Skyline Terrace Lounge",
+  "address": "Bandra West, Mumbai",
+  "dressCode": "Midnight Plum, Velvet & Gold Accents",
+  "coverPhoto": "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=700&fit=crop",
+  "message": "Twenty-five feels even sweeter with my favorite people in one room. Come raise a toast, take too many polaroids, and celebrate under the city lights!",
+  "giftNote": "Your presence and dancing shoes are the only gifts needed — no boxed presents please!",
+  "highlights": [
+    {
+      "time": "8:00 PM",
+      "title": "Welcome Sips & Polaroids",
+      "description": "Signature mocktails, bubbly & instant photo keepsakes."
+    },
+    {
+      "time": "9:30 PM",
+      "title": "Chef's Grazing Table",
+      "description": "Artisanal bites, wood-fired plates & heartfelt toasts."
+    },
+    {
+      "time": "11:00 PM",
+      "title": "Midnight Cake & Sparklers",
+      "description": "Birthday wishes and golden sparklers on the terrace."
+    },
+    {
+      "time": "11:30 PM",
+      "title": "Afterhours Dance Floor",
+      "description": "Throwbacks, pop anthems & non-stop energy."
+    }
+  ],
+  "photos": [
+    "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900&fit=crop",
+    "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=900&fit=crop",
+    "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=900&fit=crop",
+    "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=900&fit=crop",
+    "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=900&fit=crop",
+    "https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=900&fit=crop"
+  ],
+  "wishes": [
+    {
+      "author": "Riya & Kabir",
+      "message": "Happy 25th Ananya! Counting down the days to celebrate with you on the rooftop!"
+    },
+    {
+      "author": "Siddharth",
+      "message": "May this year bring endless adventures, travel, and happiness. See you at 8!"
+    }
+  ]
+}

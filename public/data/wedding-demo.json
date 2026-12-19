@@ -1,0 +1,55 @@
+{
+  "type": "wedding",
+  "groomName": "Kabir",
+  "brideName": "Aarohi",
+  "title": "Two Souls, One Forever",
+  "subtitle": "Request the honor of your presence as they celebrate their wedding festivities",
+  "eventDate": "2027-02-20T18:00:00",
+  "venue": "The Taj Lake Palace, Udaipur",
+  "address": "Pichola, Udaipur, Rajasthan",
+  "dressCode": "Royal Ivory, Emerald & Champagne Gold",
+  "dressPalette": ["#d4af7a", "#163b31", "#881337", "#f5ebd9"],
+  "message": "Surrounded by the warmth of our families and dearest friends, we are stepping into a lifetime of love, laughter, and shared adventures. Your blessings and presence will make our celebration truly unforgettable.",
+  "events": [
+    {
+      "name": "Mehendi & Sundowner",
+      "date": "Feb 19, 2027",
+      "time": "4:00 PM",
+      "location": "Lily Pond Courtyard",
+      "attire": "Pastel Florals",
+      "description": "An afternoon of henna artistry, acoustic folk music, and sunset cocktails."
+    },
+    {
+      "name": "Sangeet Gala",
+      "date": "Feb 19, 2027",
+      "time": "8:00 PM",
+      "location": "Grand Ballroom",
+      "attire": "Indo-Western Glam",
+      "description": "Choreographed family performances, gourmet dining, and dancing into the night."
+    },
+    {
+      "name": "Wedding Ceremony",
+      "date": "Feb 20, 2027",
+      "time": "5:30 PM",
+      "location": "Lakeside Mandap",
+      "attire": "Traditional Royal",
+      "description": "Baraat welcome followed by sacred pheras under the twilight sky."
+    },
+    {
+      "name": "Royal Reception",
+      "date": "Feb 20, 2027",
+      "time": "8:30 PM",
+      "location": "Imperial Terrace",
+      "attire": "Black Tie / Evening Couture",
+      "description": "Candlelit dinner, champagne toasts, and live jazz by the lake."
+    }
+  ],
+  "photos": [
+    "https://images.unsplash.com/photo-1519741497674-611481863552?w=900&fit=crop",
+    "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=900&fit=crop",
+    "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=900&fit=crop",
+    "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900&fit=crop",
+    "https://images.unsplash.com/photo-1529636798458-92182e662485?w=900&fit=crop",
+    "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=900&fit=crop"
+  ]
+}

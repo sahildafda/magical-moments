@@ -7,9 +7,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        'display': ['Playfair Display', 'serif'],
-        'script': ['Dancing Script', 'cursive'],
-        'body': ['Poppins', 'sans-serif'],
+        'display': ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+        'editorial': ['"Cormorant Garamond"', 'serif'],
+        'script': ['"Great Vibes"', '"Dancing Script"', 'cursive'],
+        'handwriting': ['"Dancing Script"', 'cursive'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'modern': ['"Syne"', '"Plus Jakarta Sans"', 'sans-serif'],
       },
       colors: {
         'rose': {
@@ -24,25 +27,33 @@ export default {
           800: '#9f1239',
           900: '#881337',
         },
+        'champagne': {
+          50: '#fbf9f5',
+          100: '#f6efe4',
+          200: '#ebdcc4',
+          300: '#dec29b',
+          400: '#cfa46e',
+          500: '#c28a4d',
+          600: '#a8703b',
+          700: '#8b5831',
+          800: '#72482c',
+          900: '#5e3c27',
+        },
+        'emeraldLuxe': {
+          900: '#0f2922',
+          800: '#163b31',
+          700: '#1d4d40',
+        }
       },
       animation: {
-        'float': 'float 3s ease-in-out infinite',
+        'float': 'float 4s ease-in-out infinite',
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'fade-in': 'fadeIn 1s ease-in',
-        'slide-up': 'slideUp 0.8s ease-out',
+        'spin-slow': 'spin 12s linear infinite',
       },
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
-        },
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideUp: {
-          '0%': { transform: 'translateY(100px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
+          '50%': { transform: 'translateY(-14px)' },
         },
       },
     },

@@ -1,160 +1,113 @@
 import { motion } from 'framer-motion';
-import { useEffect, useState } from 'react';
+import { Heart, ArrowDown, Sparkles } from 'lucide-react';
+import CountdownTimer from './shared/CountdownTimer';
 
-const FloatingHeart = ({ delay, duration, x }) => (
-  <motion.div
-    className="particle text-pink-500 opacity-70"
-    style={{
-      left: `${x}%`,
-      fontSize: `${Math.random() * 20 + 15}px`,
-    }}
-    initial={{ y: '100vh', opacity: 0 }}
-    animate={{ 
-      y: '-100vh', 
-      opacity: [0, 1, 1, 0],
-      x: [0, Math.random() * 100 - 50]
-    }}
-    transition={{
-      duration: duration,
-      delay: delay,
-      repeat: Infinity,
-      ease: 'linear'
-    }}
-  >
-    ❤️
-  </motion.div>
-);
-
-const Hero = ({ boyName, girlName, onOpenSurprise }) => {
-  const [hearts, setHearts] = useState([]);
-
-  useEffect(() => {
-    const heartArray = Array.from({ length: 15 }, (_, i) => ({
-      id: i,
-      delay: Math.random() * 5,
-      duration: 8 + Math.random() * 4,
-      x: Math.random() * 100
-    }));
-    setHearts(heartArray);
-  }, []);
-
+const Hero = ({ boyName, girlName, title, eventDate, coverPhoto, onOpenSurprise }) => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-pink-50 via-rose-100 to-pink-200">
-      {/* Animated background gradient orbs */}
-      <div className="absolute inset-0 overflow-hidden">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#fff5f7] via-[#fdf2f5] to-[#fbe7ed] px-4 py-20">
+      {/* Soft radial ambient blobs */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
-          className="absolute w-96 h-96 bg-pink-300 rounded-full blur-3xl opacity-40"
-          animate={{
-            x: [0, 100, 0],
-            y: [0, 50, 0],
-            scale: [1, 1.2, 1]
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-          style={{ top: '10%', left: '10%' }}
+          className="absolute w-[520px] h-[520px] bg-rose-300/30 rounded-full blur-[120px]"
+          animate={{ x: [0, 60, 0], y: [0, 35, 0] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ top: '-10%', left: '-5%' }}
         />
         <motion.div
-          className="absolute w-96 h-96 bg-rose-300 rounded-full blur-3xl opacity-40"
-          animate={{
-            x: [0, -100, 0],
-            y: [0, -50, 0],
-            scale: [1, 1.3, 1]
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-          style={{ bottom: '10%', right: '10%' }}
+          className="absolute w-[480px] h-[480px] bg-amber-200/30 rounded-full blur-[120px]"
+          animate={{ x: [0, -60, 0], y: [0, -35, 0] }}
+          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ bottom: '-10%', right: '-5%' }}
         />
       </div>
 
-      {/* Floating hearts */}
-      {hearts.map((heart) => (
-        <FloatingHeart key={heart.id} {...heart} />
-      ))}
-
-      {/* Main content */}
-      <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
+      {/* Subtle framed botanical card */}
+      <div className="relative z-10 max-w-4xl mx-auto text-center">
         <motion.div
-          initial={{ scale: 0, rotate: -180 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ duration: 1, type: "spring", bounce: 0.5 }}
-          className="mb-8"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-rose-200/80 text-rose-700 text-xs font-semibold uppercase tracking-[0.22em] shadow-sm mb-8"
         >
-          <div className="text-8xl mb-4">💕</div>
+          <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+          <span>Magical Moments Keepsake</span>
         </motion.div>
 
+        {coverPhoto && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7 }}
+            className="w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-8 rounded-full p-1.5 bg-gradient-to-tr from-rose-400 via-pink-300 to-amber-300 shadow-2xl"
+          >
+            <img
+              src={coverPhoto}
+              alt={`${boyName} and ${girlName}`}
+              className="w-full h-full object-cover rounded-full border-4 border-white"
+            />
+          </motion.div>
+        )}
+
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          className="font-display text-5xl sm:text-7xl lg:text-8xl font-bold mb-4"
+          transition={{ delay: 0.2, duration: 0.8 }}
+          className="font-display text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-slate-900 mb-5"
         >
           <span className="gradient-text">{boyName}</span>
-          <span className="text-pink-500 mx-4 font-script text-6xl sm:text-8xl">×</span>
+          <span className="font-script text-rose-500 mx-3 sm:mx-5 font-normal text-6xl sm:text-8xl">
+            &amp;
+          </span>
           <span className="gradient-text">{girlName}</span>
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.8 }}
-          className="font-script text-2xl sm:text-4xl text-rose-600 mb-12"
+          transition={{ delay: 0.4, duration: 0.7 }}
+          className="font-editorial italic text-2xl sm:text-3xl text-rose-800/80 max-w-2xl mx-auto mb-10"
         >
-          A Love Story Worth Celebrating
+          {title || 'A Love Story Worth Celebrating'}
         </motion.p>
 
+        {eventDate && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.55 }}
+            className="mb-10"
+          >
+            <CountdownTimer targetDate={eventDate} theme="romantic" pastLabel="Celebrating Our Forever" />
+          </motion.div>
+        )}
+
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
+          initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 1.2, duration: 0.5 }}
+          transition={{ delay: 0.6, duration: 0.5 }}
+          className="flex flex-wrap items-center justify-center gap-4"
         >
           <motion.button
             onClick={onOpenSurprise}
-            className="group relative px-12 py-5 bg-gradient-to-r from-pink-500 via-rose-500 to-red-500 text-white font-semibold text-lg rounded-full shadow-2xl overflow-hidden transition-all duration-300"
-            whileHover={{ scale: 1.05, boxShadow: "0 25px 50px rgba(236, 72, 153, 0.4)" }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.03, y: -2 }}
+            whileTap={{ scale: 0.97 }}
+            className="group inline-flex items-center gap-3 px-9 py-4 bg-gradient-to-r from-rose-600 via-pink-600 to-rose-500 text-white font-semibold text-base sm:text-lg rounded-full shadow-xl shadow-rose-500/30 transition"
           >
-            <span className="relative z-10 flex items-center gap-3">
-              Open My Surprise
-              <motion.span
-                animate={{ x: [0, 5, 0] }}
-                transition={{ duration: 1, repeat: Infinity }}
-              >
-                💌
-              </motion.span>
-            </span>
-            <motion.div
-              className="absolute inset-0 bg-gradient-to-r from-red-500 via-pink-500 to-rose-500"
-              initial={{ x: "100%" }}
-              whileHover={{ x: "0%" }}
-              transition={{ duration: 0.3 }}
-            />
+            <Heart className="w-5 h-5 fill-white/80 group-hover:scale-110 transition-transform" />
+            <span>Open Our Story</span>
+            <ArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
           </motion.button>
         </motion.div>
-
-        {/* Decorative hearts */}
-        <div className="absolute top-10 left-10 text-6xl opacity-20 animate-float">💝</div>
-        <div className="absolute bottom-20 right-10 text-5xl opacity-20 animate-float" style={{ animationDelay: '1s' }}>💖</div>
-        <div className="absolute top-1/3 right-20 text-4xl opacity-20 animate-float" style={{ animationDelay: '2s' }}>💗</div>
       </div>
 
       {/* Scroll indicator */}
       <motion.div
-        className="absolute bottom-10 left-1/2 transform -translate-x-1/2"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 1.5, repeat: Infinity }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 text-rose-400/80"
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 1.8, repeat: Infinity }}
       >
-        <div className="w-6 h-10 border-2 border-pink-400 rounded-full flex justify-center">
-          <motion.div
-            className="w-1.5 h-1.5 bg-pink-500 rounded-full mt-2"
-            animate={{ y: [0, 16, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          />
+        <div className="w-5 h-9 border border-rose-300 rounded-full flex justify-center pt-1.5">
+          <div className="w-1 h-2 bg-rose-400 rounded-full" />
         </div>
       </motion.div>
     </section>

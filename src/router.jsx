@@ -1,17 +1,14 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { createBrowserRouter } from 'react-router-dom';
+import HomePage from './pages/HomePage';
 import LovePage from './pages/LovePage';
 
 export const router = createBrowserRouter([
   {
     path: '/',
-    element: <Navigate to="/page-not-found" replace />
+    element: <HomePage />,
   },
   {
     path: '/:coupleId',
-    element: <LovePage />
+    element: <LovePage />,
   },
-  {
-    path: '*',
-    element: <Navigate to="/page-not-found" replace />
-  }
 ]);

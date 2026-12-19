@@ -1,0 +1,42 @@
+{
+  "type": "party",
+  "tag": "Exclusive Rooftop Soirée",
+  "title": "Neon Velvet Night",
+  "hostName": "Dev & Crew",
+  "subtitle": "Skyline views, curated Afro-house & hip-hop sets, and signature craft pours until 2:30 AM.",
+  "eventDate": "2027-04-10T21:30:00",
+  "time": "9:30 PM — 2:30 AM",
+  "venue": "Aether Rooftop Club",
+  "address": "Lower Parel, Mumbai",
+  "dressCode": "All Black, Satin & Metallic",
+  "musicVibe": "Afro House, Hip-Hop & Nu-Disco",
+  "menuHighlight": "Smoked Espresso Martinis & Truffle Sliders",
+  "message": "Claim your personalized digital VIP pass below and drop your must-play track for the DJ.",
+  "highlights": [
+    {
+      "time": "9:30 PM",
+      "title": "Velvet Rope & Welcome Pour",
+      "description": "Flash your confirmed VIP Pass at the private elevator."
+    },
+    {
+      "time": "10:45 PM",
+      "title": "Headliner DJ Set",
+      "description": "High-energy rooftop set with synchronized light visuals."
+    },
+    {
+      "time": "12:00 AM",
+      "title": "Midnight Champagne Drop",
+      "description": "Complimentary toast for everyone on the deck."
+    },
+    {
+      "time": "12:30 AM",
+      "title": "Late-Night Bites & Requests",
+      "description": "Your DJ song requests take over the booth."
+    }
+  ],
+  "photos": [
+    "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=900&fit=crop",
+    "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=900&fit=crop",
+    "https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=900&fit=crop"
+  ]
+}
